@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Campaign Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>QR Campaign Tracker</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="campaigns">Campaigns</button>
+      <button class="tab-btn" data-tab="new">+ New Campaign</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Campaigns list tab -->
+    <section id="tab-campaigns" class="tab active">
+      <div id="campaigns-list">
+        <p class="empty-state">Loading campaigns...</p>
+      </div>
+    </section>
+
+    <!-- New campaign tab -->
+    <section id="tab-new" class="tab">
+      <div class="card form-card">
+        <h2>Create Campaign</h2>
+        <form id="new-campaign-form">
+          <div class="field">
+            <label for="f-name">Campaign Name</label>
+            <input id="f-name" type="text" placeholder="e.g. Book Appointment – Summer Promo" required>
+          </div>
+          <div class="field">
+            <label for="f-source">Media / Source</label>
+            <input id="f-source" type="text" placeholder="e.g. Instagram, Flyer, Facebook, Email" required>
+          </div>
+          <div class="field">
+            <label for="f-dest">Destination URL</label>
+            <input id="f-dest" type="url" placeholder="https://yourbookingportal.com/book" required>
+          </div>
+          <div id="form-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn primary">Generate QR Code</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Campaign detail modal -->
+    <div id="modal-overlay" class="hidden">
+      <div id="modal" class="card">
+        <button id="modal-close" title="Close">&times;</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
